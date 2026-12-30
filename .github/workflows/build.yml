@@ -1,5 +1,5 @@
 
-name: Build Arcana Wands
+name: Build Mod
 
 on:
   push:
@@ -13,20 +13,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: temurin
+          distribution: 'temurin'
 
-      - name: Setup Gradle
+      - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
 
-      - name: Build mod
+      - name: Build with Gradle
         run: gradle build
 
-      - name: Upload JAR
+      - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: ArcanaWands-Forge-1.20.1
+          name: ArcanaWands-Mod
           path: build/libs/*.jar
