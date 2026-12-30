@@ -3,14 +3,20 @@ name: Build Mod
 
 on:
   push:
+    branches:
+      - main
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build Minecraft Forge Mod
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Java 17
@@ -18,17 +24,21 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+          cache: gradle
 
       - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
 
-      - name: Build with Gradle
-        run: gradle build
+      - name: Build mod
+        run: gradle --no-daemon clean build
 
-      - name: Upload mod JAR
+      - name: Upload compiled JAR
+        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: ArcanaWands-Mod
+          name: ArcanaWands-Forge-1.20.1
           path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
